@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Attax 25/26 · Collection Tracker</title>
+<meta name="description" content="Track your Match Attax 2025/26 UEFA collection. 524 cards. Free, no account needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════
+   TOKENS
+════════════════════════════════════ */
+:root {
+  --bg:     #0a0e17;
+  --bg2:    #0f1521;
+  --surf:   #141c2e;
+  --surf2:  #1a243c;
+  --surf3:  #202d47;
+  --brd:    #253048;
+  --brd2:   #3a4d6e;
+  --gold:   #f0b429;
+  --gold2:  #c8910f;
+  --gold3:  #7a5600;
+  --goldbg: #160f00;
+  --grn:    #22c55e;
+  --grnbg:  #071810;
+  --grnbrd: #134d27;
+  --txt:    #e2eaf8;
+  --txt2:   #7c90b4;
+  --txt3:   #475a7a;
+  --red:    #ef4444;
+  --blue:   #3b82f6;
+  --purp:   #8b5cf6;
+  --teal:   #14b8a6;
+  --ora:    #f97316;
+  --lime:   #84cc16;
+  --pink:   #ec4899;
+  --fi: 'Inter', sans-serif;
+  --fd: 'Bebas Neue', sans-serif;
+  --fc: 'Barlow Condensed', sans-serif;
+  --r: 10px;
+  --r2: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--txt); font-family: var(--fi); min-height: 100vh; font-size: 14px; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ════════════════════════════════════
+   SCREENS
+════════════════════════════════════ */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ════════════════════════════════════
+   ── HOME SCREEN ──
+════════════════════════════════════ */
+#home {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+}
+#home.active { display: flex; }
+
+.home-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--goldbg);
+  border: 1px solid var(--gold3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: var(--fc);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.home-title {
+  font-family: var(--fd);
+  font-size: clamp(38px, 8vw, 72px);
+  line-height: 1;
+  color: var(--txt);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.home-title span { color: var(--gold); }
+.home-sub {
+  font-size: 15px;
+  color: var(--txt2);
+  max-width: 440px;
+  margin: 0 auto 10px;
+  line-height: 1.6;
+}
+.home-facts {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.home-fact {
+  font-family: var(--fc);
+  font-size: 12px;
+  color: var(--txt3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.home-fact::before { content: '●'; color: var(--gold); font-size: 8px; }
+
+/* new collection card */
+.home-new {
+  background: var(--surf);
+  border: 1px solid var(--brd2);
+  border-radius: var(--r2);
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: 24px;
+}
+.home-new h2 {
+  font-family: var(--fc);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--txt2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.inp-row {
+  display: flex;
+  gap: 8px;
+}
+.inp {
+  flex: 1;
+  background: var(--surf2);
+  border: 1px solid var(--brd);
+  border-radius: var(--r);
+  color: var(--txt);
+  padding: 10px 13px;
+  font-family: var(--fi);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+.inp:focus { border-color: var(--gold); }
+.inp::placeholder { color: var(--txt3); }
+.btn-primary {
+  background: var(--gold);
+  border: none;
+  border-radius: var(--r);
+  color: #0a0c10;
+  padding: 10px 20px;
+  font-family: var(--fc);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .15s, transform .1s;
+}
+.btn-primary:hover { background: #d9a025; }
+.btn-primary:active { transform: scale(.98); }
+
+/* saved collections list */
+.home-saved {
+  width: 100%;
+  max-width: 440px;
+}
+.home-saved h2 {
+  font-family: var(--fc);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--txt2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--brd);
+}
+.saved-list { display: flex; flex-direction: column; gap: 8px; }
+.saved-item {
+  background: var(--surf);
+  border: 1px solid var(--brd);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color .15s;
+  cursor: pointer;
+}
+.saved-item:hover { border-color: var(--brd2); }
+.saved-avatar {
+  width: 36px; height: 36px;
+  background: var(--surf2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fd);
+  font-size: 16px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.saved-name { font-weight: 600; font-size: 14px; color: var(--txt); }
+.saved-meta { font-size: 12px; color: var(--txt2); margin-top: 1px; }
+.saved-open {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--brd2);
+  border-radius: 7px;
+  color: var(--txt2);
+  padding: 5px 12px;
+  font-family: var(--fc);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: all .15s;
+}
+.saved-open:hover { border-color: var(--gold); color: var(--gold); }
+.saved-del {
+  background: transparent;
+  border: none;
+  color: var(--txt3);
+  font-size: 16px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  transition: color .15s;
+}
+.saved-del:hover { color: var(--red); }
+.no-saved {
+  text-align: center;
+  padding: 24px;
+  color: var(--txt3);
+  font-size: 13px;
+  border: 1px dashed var(--brd);
+  border-radius: var(--r);
+}
+
+/* ════════════════════════════════════
+   ── TRACKER SCREEN ──
+════════════════════════════════════ */
+#tracker { display: none; }
+#tracker.active { display: block; }
+
+/* HEADER */
+.hdr {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--brd);
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+.hdr-top {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hdr-back {
+  background: transparent;
+  border: 1px solid var(--brd);
+  color: var(--txt2);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-family: var(--fc);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.hdr-back:hover { border-color: var(--brd2); color: var(--txt); }
+.hdr-name {
+  font-family: var(--fd);
+  font-size: 20px;
+  color: var(--txt);
+  letter-spacing: .5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hdr-name span { color: var(--gold); }
+.hdr-pills { margin-left: auto; display: flex; gap: 6px; flex-wrap: nowrap; }
+.pill {
+  background: var(--surf2);
+  border: 1px solid var(--brd);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: var(--fc);
+  font-size: 11px;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap;
+}
+.pill .n { font-size: 14px; font-weight: 700; color: var(--gold); }
+.pill .l { color: var(--txt2); text-transform: uppercase; letter-spacing: .5px; }
+
+/* progress */
+.hdr-prog {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.prog-track { flex: 1; height: 4px; background: var(--surf3); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--gold3), var(--gold)); border-radius: 2px; transition: width .4s ease; min-width: 2px; }
+.prog-label { font-family: var(--fc); font-size: 11px; color: var(--txt2); min-width: 64px; text-align: right; }
+
+/* READ-ONLY BANNER */
+.ro-bar {
+  background: #130e00;
+  border-bottom: 1px solid var(--gold3);
+  padding: 8px 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+.ro-bar.show { display: flex; }
+.ro-bar-text { font-family: var(--fc); font-size: 13px; font-weight: 700; color: var(--gold); }
+.ro-bar-sub { font-family: var(--fi); font-size: 12px; color: var(--txt2); }
+
+/* DASHBOARD */
+.dash {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+.dc {
+  background: var(--surf);
+  border: 1px solid var(--brd);
+  border-radius: var(--r);
+  padding: 12px 14px;
+}
+.dc-lbl { font-family: var(--fc); font-size: 10px; color: var(--txt3); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 2px; }
+.dc-val { font-family: var(--fd); font-size: 26px; color: var(--gold); line-height: 1.1; }
+.dc-sub { font-family: var(--fi); font-size: 11px; color: var(--txt2); }
+
+/* CONTROLS */
+.ctrl {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.srch { flex: 1; min-width: 180px; position: relative; }
+.srch input {
+  width: 100%;
+  background: var(--surf);
+  border: 1px solid var(--brd);
+  border-radius: var(--r);
+  color: var(--txt);
+  padding: 8px 12px 8px 34px;
+  font-family: var(--fi);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s;
+}
+.srch input:focus { border-color: var(--gold); }
+.srch::before { content: '⌕'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--txt3); font-size: 16px; pointer-events: none; }
+.fbtns { display: flex; gap: 4px; }
+.fb {
+  background: var(--surf);
+  border: 1px solid var(--brd);
+  color: var(--txt2);
+  border-radius: var(--r);
+  padding: 7px 12px;
+  font-family: var(--fc);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.fb:hover { background: var(--surf2); color: var(--txt); border-color: var(--brd2); }
+.fb.act { background: var(--gold); color: #0a0c10; border-color: var(--gold); }
+.ctrl-btn {
+  background: var(--surf);
+  border: 1px solid var(--brd2);
+  color: var(--txt2);
+  border-radius: var(--r);
+  padding: 7px 13px;
+  font-family: var(--fc);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.ctrl-btn:hover { border-color: var(--gold); color: var(--gold); }
+.ctrl-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+/* LEGEND */
+.legend {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 20px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-family: var(--fc); font-size: 11px; color: var(--txt2); }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* SECTIONS */
+.sec { max-width: 1400px; margin: 0 auto; padding: 18px 20px 0; }
+.sec-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--brd);
+}
+.sec-title { font-family: var(--fd); font-size: 18px; letter-spacing: .5px; }
+.sec-badge {
+  background: var(--surf2);
+  border: 1px solid var(--brd);
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-family: var(--fc);
+  font-size: 11px;
+  color: var(--txt2);
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.sec-pct { margin-left: auto; font-family: var(--fc); font-size: 11px; color: var(--txt3); }
+
+/* mini progress per section */
+.sec-prog { height: 3px; border-radius: 1.5px; background: var(--surf3); margin-bottom: 10px; overflow: hidden; }
+.sec-prog-fill { height: 100%; border-radius: 1.5px; transition: width .4s; }
+
+/* CARD GRID */
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 7px;
+  padding-bottom: 20px;
+}
+
+/* CARD */
+.ci {
+  aspect-ratio: 63/88;
+  border-radius: 8px;
+  border: 1.5px solid var(--brd);
+  background: var(--surf);
+  cursor: pointer;
+  position: relative;
+  transition: border-color .15s, transform .12s, box-shadow .15s;
+  user-select: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ci:hover:not(.readonly) { border-color: var(--brd2); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+.ci.got { background: var(--grnbg); border-color: var(--grnbrd); }
+.ci.got:hover:not(.readonly) { border-color: var(--grn); }
+.ci.readonly { cursor: default; }
+.ro-mode .ci:not(.got) { opacity: .38; }
+
+.ci-bar { height: 3px; width: 100%; flex-shrink: 0; background: var(--brd); }
+.ci-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 3px 3px;
+  gap: 2px;
+}
+.ci-num { font-family: var(--fd); font-size: 17px; line-height: 1; color: var(--txt); transition: color .15s; }
+.ci-name { font-family: var(--fc); font-size: 8px; color: var(--txt2); text-align: center; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; padding: 0 2px; }
+.ci-club { font-family: var(--fc); font-size: 7px; color: var(--txt3); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; padding: 0 2px; }
+.ci-check { display: none; position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; background: var(--grn); border-radius: 50%; align-items: center; justify-content: center; }
+.ci.got .ci-check { display: flex; }
+.ci.got .ci-num { color: var(--grn); }
+.ci.got .ci-name { color: #3ab05e; }
+.ci-check svg { width: 8px; height: 8px; }
+
+/* Type colours */
+.t-base .ci-bar{background:var(--brd);}
+.t-motm .ci-num{color:var(--blue);} .t-motm .ci-bar{background:var(--blue);}
+.t-cup .ci-num{color:var(--purp);} .t-cup .ci-bar{background:var(--purp);}
+.t-hero .ci-num{color:var(--ora);} .t-hero .ci-bar{background:var(--ora);}
+.t-heritage .ci-num{color:#c8a040;} .t-heritage .ci-bar{background:#c8a040;}
+.t-counter .ci-num{color:var(--red);} .t-counter .ci-bar{background:var(--red);}
+.t-show .ci-num{color:var(--teal);} .t-show .ci-bar{background:var(--teal);}
+.t-mem .ci-num{color:var(--lime);} .t-mem .ci-bar{background:var(--lime);}
+.t-stealth .ci-num{color:#60b8ff;} .t-stealth .ci-bar{background:linear-gradient(90deg,#06285a,#60b8ff,#06285a);}
+.t-100 .ci-num{color:var(--gold);} .t-100 .ci-bar{background:var(--gold);}
+.t-rare .ci-num{color:var(--purp);font-size:12px;} .t-rare .ci-bar{background:linear-gradient(90deg,var(--purp),#d060ff);}
+.t-tin .ci-num{color:var(--pink);font-size:12px;} .t-tin .ci-bar{background:var(--pink);}
+.t-extra .ci-num{color:var(--txt3);font-size:12px;}
+.ci.got .ci-num{color:var(--grn)!important;}
+.ci.got .ci-name{color:#3ab05e!important;}
+
+/* Section accent headers */
+.a-base .sec-title{color:var(--txt);}
+.a-motm .sec-title{color:var(--blue);} .a-motm .sec-badge{border-color:#162a5a;color:var(--blue);background:#050e2a;} .a-motm .sec-prog-fill{background:var(--blue);}
+.a-cup .sec-title{color:var(--purp);} .a-cup .sec-badge{border-color:#2a1460;color:var(--purp);background:#0e0520;} .a-cup .sec-prog-fill{background:var(--purp);}
+.a-hero .sec-title{color:var(--ora);} .a-hero .sec-badge{border-color:#502200;color:var(--ora);background:#1c0800;} .a-hero .sec-prog-fill{background:var(--ora);}
+.a-heritage .sec-title{color:#c8a040;} .a-heritage .sec-badge{border-color:#503800;color:#c8a040;background:#1a1100;} .a-heritage .sec-prog-fill{background:#c8a040;}
+.a-counter .sec-title{color:var(--red);} .a-counter .sec-badge{border-color:#5a1010;color:var(--red);background:#1e0505;} .a-counter .sec-prog-fill{background:var(--red);}
+.a-show .sec-title{color:var(--teal);} .a-show .sec-badge{border-color:#063a38;color:var(--teal);background:#021614;} .a-show .sec-prog-fill{background:var(--teal);}
+.a-mem .sec-title{color:var(--lime);} .a-mem .sec-badge{border-color:#2a4206;color:var(--lime);background:#0e1602;} .a-mem .sec-prog-fill{background:var(--lime);}
+.a-stealth .sec-title{color:#60b8ff;} .a-stealth .sec-badge{border-color:#0c3060;color:#60b8ff;background:#040e22;} .a-stealth .sec-prog-fill{background:#60b8ff;}
+.a-100 .sec-title{color:var(--gold);} .a-100 .sec-badge{border-color:var(--gold3);color:var(--gold);background:var(--goldbg);} .a-100 .sec-prog-fill{background:var(--gold);}
+.a-rare .sec-title{color:var(--purp);} .a-rare .sec-badge{border-color:#2a1460;color:var(--purp);background:#0e0520;} .a-rare .sec-prog-fill{background:var(--purp);}
+.a-tin .sec-title{color:var(--pink);} .a-tin .sec-badge{border-color:#58063a;color:var(--pink);background:#1e0212;} .a-tin .sec-prog-fill{background:var(--pink);}
+.a-extra .sec-title{color:var(--txt2);}
+
+/* ════════════════════════════════════
+   SHARE MODAL
+════════════════════════════════════ */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 600;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--surf);
+  border: 1px solid var(--brd2);
+  border-radius: var(--r2);
+  width: 500px;
+  max-width: 100%;
+  padding: 28px;
+  position: relative;
+  animation: modal-in .18s ease;
+}
+@keyframes modal-in { from { opacity:0; transform:scale(.96) translateY(8px); } to { opacity:1; transform:none; } }
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--txt3);
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color .15s;
+}
+.modal-close:hover { color: var(--txt); }
+.modal h2 { font-family: var(--fd); font-size: 24px; color: var(--gold); letter-spacing: .5px; margin-bottom: 6px; }
+.modal p { font-size: 13px; color: var(--txt2); margin-bottom: 16px; line-height: 1.6; }
+.modal-stats { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.modal-stat { background: var(--surf2); border: 1px solid var(--brd); border-radius: 8px; padding: 8px 14px; font-family: var(--fc); font-size: 12px; color: var(--txt2); }
+.modal-stat strong { color: var(--gold); font-size: 20px; display: block; font-family: var(--fd); line-height: 1.2; }
+.url-row { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
+.url-box {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--brd);
+  border-radius: 8px;
+  color: var(--txt2);
+  padding: 8px 10px;
+  font-family: monospace;
+  font-size: 11px;
+  resize: none;
+  outline: none;
+  min-height: 52px;
+  cursor: text;
+  word-break: break-all;
+  line-height: 1.5;
+}
+.copy-btn {
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+  color: #0a0c10;
+  padding: 8px 16px;
+  font-family: var(--fc);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: #d9a025; }
+.copy-btn.ok { background: var(--grn); color: #fff; }
+.modal-note {
+  background: var(--bg2);
+  border: 1px solid var(--brd);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 12px;
+  color: var(--txt2);
+  line-height: 1.6;
+}
+.modal-note strong { color: var(--txt); }
+
+/* FOOTER */
+footer {
+  max-width: 1400px;
+  margin: 16px auto 0;
+  padding: 12px 20px 24px;
+  border-top: 1px solid var(--brd);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ftxt { font-size: 11px; color: var(--txt3); }
+.svst { font-family: var(--fc); font-size: 11px; color: var(--grn); opacity: 0; transition: opacity .4s; }
+.svst.vis { opacity: 1; }
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media (max-width: 600px) {
+  .dash { grid-template-columns: repeat(3, 1fr); }
+  .cgrid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 5px; }
+  .hdr-pills .pill:nth-child(2) { display: none; }
+  .legend { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HOME SCREEN
+══════════════════════════════════ -->
+<div id="home" class="screen">
+
+  <div class="home-hero">
+    <div class="home-badge">⚽ UEFA Club Competitions 2025/26</div>
+    <div class="home-title">Match<span>Attax</span><br>Tracker</div>
+    <div class="home-sub">Track your 524-card collection. Free, no account needed — everything saves in your browser.</div>
+    <div class="home-facts">
+      <span class="home-fact">524 cards to collect</span>
+      <span class="home-fact">14 card categories</span>
+      <span class="home-fact">Shareable links</span>
+    </div>
+  </div>
+
+  <div class="home-new">
+    <h2>Start or continue a collection</h2>
+    <div class="inp-row">
+      <input class="inp" id="name-input" type="text" placeholder="Your name (e.g. Aryan)" maxlength="32" autocomplete="off">
+      <button class="btn-primary" onclick="openCollection()">Go →</button>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--txt3);">If you've used this before, just enter the same name to pick up where you left off.</div>
+  </div>
+
+  <div class="home-saved" id="home-saved" style="display:none;">
+    <h2>Recent collections on this device</h2>
+    <div class="saved-list" id="saved-list"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════
+     TRACKER SCREEN
+══════════════════════════════════ -->
+<div id="tracker" class="screen">
+
+  <div class="hdr">
+    <div class="hdr-top">
+      <button class="hdr-back" onclick="goHome()">← Home</button>
+      <div class="hdr-name" id="hdr-name">Collection</div>
+      <div class="hdr-pills">
+        <div class="pill"><span class="n" id="sc">0</span><span class="l">Got</span></div>
+        <div class="pill"><span class="n" id="sm">524</span><span class="l">Left</span></div>
+      </div>
+    </div>
+    <div class="hdr-prog">
+      <div class="prog-track"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+      <span class="prog-label" id="pl">0 / 524</span>
+    </div>
+  </div>
+
+  <div class="ro-bar" id="ro-bar">
+    <div>
+      <div class="ro-bar-text">👀 You're viewing a shared collection (read-only)</div>
+      <div class="ro-bar-sub">Open the site normally to track your own collection</div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dc"><div class="dc-lbl">Collected</div><div class="dc-val" id="d-got">0</div><div class="dc-sub">of 524</div></div>
+    <div class="dc"><div class="dc-lbl">Missing</div><div class="dc-val" id="d-miss">524</div><div class="dc-sub">to find</div></div>
+    <div class="dc"><div class="dc-lbl">Complete</div><div class="dc-val" id="d-pct">0%</div><div class="dc-sub">&nbsp;</div></div>
+    <div class="dc"><div class="dc-lbl">Base</div><div class="dc-val" id="d-base">0</div><div class="dc-sub" id="d-base-s">of 315</div></div>
+    <div class="dc"><div class="dc-lbl">Inserts</div><div class="dc-val" id="d-ins">0</div><div class="dc-sub" id="d-ins-s">of 153</div></div>
+    <div class="dc"><div class="dc-lbl">Rares</div><div class="dc-val" id="d-rare">0</div><div class="dc-sub" id="d-rare-s">of 56</div></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="srch"><input type="text" id="srch" placeholder="Search card number, name or club…" oninput="renderAll()"></div>
+    <div class="fbtns">
+      <button class="fb act" onclick="setF('all',this)">All</button>
+      <button class="fb" onclick="setF('missing',this)">Missing</button>
+      <button class="fb" onclick="setF('got',this)">Got</button>
+    </div>
+    <button class="ctrl-btn" id="share-btn" onclick="openShare()">🔗 Share</button>
+    <button class="ctrl-btn danger" id="rst-btn" onclick="doReset()">Reset</button>
+  </div>
+
+  <div class="legend">
+    <span class="leg"><span class="leg-dot" style="background:var(--blue)"></span>Man of Match</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--purp)"></span>Cup Champion</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--ora)"></span>All-Action Hero</span>
+    <span class="leg"><span class="leg-dot" style="background:#c8a040"></span>Heritage</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--red)"></span>Counter Attax</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--teal)"></span>Showboat</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--lime)"></span>Magic Memories</span>
+    <span class="leg"><span class="leg-dot" style="background:#60b8ff"></span>Stealth Strike</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--gold)"></span>100 Club</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--purp)"></span>Rare/Exclusives</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--pink)"></span>Tin/LE</span>
+  </div>
+
+  <div id="container"></div>
+
+  <footer>
+    <span class="ftxt" id="ftxt">Click any card to mark as collected · Saves automatically</span>
+    <span class="svst" id="svst">✓ Saved</span>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════
+     SHARE MODAL
+══════════════════════════════════ -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeShare()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeShare()">✕</button>
+    <h2>Share Collection</h2>
+    <p>Send this link to anyone — they'll see your exact collection in read-only mode. No account or app needed.</p>
+    <div class="modal-stats">
+      <div class="modal-stat"><strong id="sh-got">0</strong>Cards collected</div>
+      <div class="modal-stat"><strong id="sh-pct">0%</strong>Complete</div>
+    </div>
+    <div class="url-row">
+      <textarea class="url-box" id="sh-url" readonly></textarea>
+      <button class="copy-btn" id="copy-btn" onclick="copyLink()">Copy</button>
+    </div>
+    <div class="modal-note">
+      <strong>How it works:</strong> your collection is encoded directly into the link — no server, no account, 100% private. Generate a new link any time to share an updated snapshot.
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   CARD DATA
+══════════════════════════════════════════════════════ */
+const SETS = [
+  {id:'base',name:'Base Cards',acc:'a-base',type:'base',cards:[
+    {n:1,p:'Team Badge',c:'Tottenham'},{n:2,p:'Guglielmo Vicario',c:'Tottenham'},{n:3,p:'Micky van de Ven',c:'Tottenham'},{n:4,p:'Cristian Romero',c:'Tottenham'},{n:5,p:'Destiny Udogie',c:'Tottenham'},{n:6,p:'James Maddison',c:'Tottenham'},{n:7,p:'Son Heung-Min',c:'Tottenham'},{n:8,p:'Brennan Johnson',c:'Tottenham'},{n:9,p:'Dominic Solanke',c:'Tottenham'},
+    {n:10,p:'Team Badge',c:'Liverpool'},{n:11,p:'Alisson Becker',c:'Liverpool'},{n:12,p:'Virgil van Dijk',c:'Liverpool'},{n:13,p:'Ibrahima Konaté',c:'Liverpool'},{n:14,p:'Jeremie Frimpong',c:'Liverpool'},{n:15,p:'Andy Robertson',c:'Liverpool'},{n:16,p:'Milos Kerkez',c:'Liverpool'},{n:17,p:'Conor Bradley',c:'Liverpool'},{n:18,p:'Joe Gomez',c:'Liverpool'},{n:19,p:'Dominik Szoboszlai',c:'Liverpool'},{n:20,p:'Alexis Mac Allister',c:'Liverpool'},{n:21,p:'Ryan Gravenberch',c:'Liverpool'},{n:22,p:'Florian Wirtz',c:'Liverpool'},{n:23,p:'Curtis Jones',c:'Liverpool'},{n:24,p:'Wataru Endo',c:'Liverpool'},{n:25,p:'Luis Díaz',c:'Liverpool'},{n:26,p:'Mohamed Salah',c:'Liverpool'},{n:27,p:'Cody Gakpo',c:'Liverpool'},
+    {n:28,p:'Team Badge',c:'Arsenal'},{n:29,p:'David Raya',c:'Arsenal'},{n:30,p:'William Saliba',c:'Arsenal'},{n:31,p:'Ben White',c:'Arsenal'},{n:32,p:'Gabriel',c:'Arsenal'},{n:33,p:'Riccardo Calafiori',c:'Arsenal'},{n:34,p:'Jurrién Timber',c:'Arsenal'},{n:35,p:'Myles Lewis-Skelly',c:'Arsenal'},{n:36,p:'Martín Zubimendi',c:'Arsenal'},{n:37,p:'Martin Ødegaard',c:'Arsenal'},{n:38,p:'Declan Rice',c:'Arsenal'},{n:39,p:'Mikel Merino',c:'Arsenal'},{n:40,p:'Ethan Nwaneri',c:'Arsenal'},{n:41,p:'Kai Havertz',c:'Arsenal'},{n:42,p:'Bukayo Saka',c:'Arsenal'},{n:43,p:'Leandro Trossard',c:'Arsenal'},{n:44,p:'Gabriel Martinelli',c:'Arsenal'},{n:45,p:'Noni Madueke',c:'Arsenal'},
+    {n:46,p:'Team Badge',c:'Man City'},{n:47,p:'Ederson',c:'Man City'},{n:48,p:'Rúben Dias',c:'Man City'},{n:49,p:'John Stones',c:'Man City'},{n:50,p:'Joško Gvardiol',c:'Man City'},{n:51,p:'Manuel Akanji',c:'Man City'},{n:52,p:'Nathan Aké',c:'Man City'},{n:53,p:'Khusanov',c:'Man City'},{n:54,p:'Vitor Reis',c:'Man City'},{n:55,p:'Bernardo Silva',c:'Man City'},{n:56,p:'Claudio Echeverri',c:'Man City'},{n:57,p:'Phil Foden',c:'Man City'},{n:58,p:'Rodri',c:'Man City'},{n:59,p:'Nico González',c:'Man City'},{n:60,p:'Jérémy Doku',c:'Man City'},{n:61,p:'Sávio',c:'Man City'},{n:62,p:'Omar Marmoush',c:'Man City'},{n:63,p:'Erling Haaland',c:'Man City'},
+    {n:64,p:'Team Badge',c:'Chelsea'},{n:65,p:'Robert Sánchez',c:'Chelsea'},{n:66,p:'Reece James',c:'Chelsea'},{n:67,p:'Tosin Adarabioyo',c:'Chelsea'},{n:68,p:'Enzo Fernández',c:'Chelsea'},{n:69,p:'Moisés Caicedo',c:'Chelsea'},{n:70,p:'Estêvão',c:'Chelsea'},{n:71,p:'Liam Delap',c:'Chelsea'},{n:72,p:'Cole Palmer',c:'Chelsea'},
+    {n:73,p:'Team Badge',c:'Newcastle'},{n:74,p:'Nick Pope',c:'Newcastle'},{n:75,p:'Lewis Hall',c:'Newcastle'},{n:76,p:'Dan Burn',c:'Newcastle'},{n:77,p:'Bruno Guimarães',c:'Newcastle'},{n:78,p:'Sandro Tonali',c:'Newcastle'},{n:79,p:'Joelinton',c:'Newcastle'},{n:80,p:'Alexander Isak',c:'Newcastle'},{n:81,p:'Anthony Gordon',c:'Newcastle'},
+    {n:82,p:'Team Badge',c:'Aston Villa'},{n:83,p:'Emiliano Martínez',c:'Aston Villa'},{n:84,p:'Ezri Konsa',c:'Aston Villa'},{n:85,p:'Pau Torres',c:'Aston Villa'},{n:86,p:'John McGinn',c:'Aston Villa'},{n:87,p:'Youri Tielemans',c:'Aston Villa'},{n:88,p:'Morgan Rogers',c:'Aston Villa'},{n:89,p:'Ollie Watkins',c:'Aston Villa'},{n:90,p:'Donyell Malen',c:'Aston Villa'},
+    {n:91,p:'Team Badge',c:"Nott'm Forest"},{n:92,p:'Matz Sels',c:"Nott'm Forest"},{n:93,p:'Nikola Milenkovic',c:"Nott'm Forest"},{n:94,p:'Murillo',c:"Nott'm Forest"},{n:95,p:'Ola Aina',c:"Nott'm Forest"},{n:96,p:'Morgan Gibbs-White',c:"Nott'm Forest"},{n:97,p:'Ryan Yates',c:"Nott'm Forest"},{n:98,p:'Chris Wood',c:"Nott'm Forest"},{n:99,p:'Callum Hudson-Odoi',c:"Nott'm Forest"},
+    {n:100,p:'Team Badge',c:'Barcelona'},{n:101,p:'Iñigo Martínez',c:'Barcelona'},{n:102,p:'Ronald Araújo',c:'Barcelona'},{n:103,p:'Jules Koundé',c:'Barcelona'},{n:104,p:'Pau Cubarsí',c:'Barcelona'},{n:105,p:'Alejandro Balde',c:'Barcelona'},{n:106,p:'Marc Bernal',c:'Barcelona'},{n:107,p:'Frenkie de Jong',c:'Barcelona'},{n:108,p:'Fermín López',c:'Barcelona'},{n:109,p:'Pedri',c:'Barcelona'},{n:110,p:'Gavi',c:'Barcelona'},{n:111,p:'Marc Casadó',c:'Barcelona'},{n:112,p:'Dani Olmo',c:'Barcelona'},{n:113,p:'Lamine Yamal',c:'Barcelona'},{n:114,p:'Robert Lewandowski',c:'Barcelona'},{n:115,p:'Ferran Torres',c:'Barcelona'},{n:116,p:'Pau Victor',c:'Barcelona'},{n:117,p:'Raphinha',c:'Barcelona'},
+    {n:118,p:'Team Badge',c:'Real Madrid'},{n:119,p:'Thibaut Courtois',c:'Real Madrid'},{n:120,p:'Antonio Rüdiger',c:'Real Madrid'},{n:121,p:'Éder Militão',c:'Real Madrid'},{n:122,p:'Daniel Carvajal',c:'Real Madrid'},{n:123,p:'Trent Alexander-Arnold',c:'Real Madrid'},{n:124,p:'Ferland Mendy',c:'Real Madrid'},{n:125,p:'Dean Huijsen',c:'Real Madrid'},{n:126,p:'David Alaba',c:'Real Madrid'},{n:127,p:'Aurélien Tchouaméni',c:'Real Madrid'},{n:128,p:'Eduardo Camavinga',c:'Real Madrid'},{n:129,p:'Federico Valverde',c:'Real Madrid'},{n:130,p:'Jude Bellingham',c:'Real Madrid'},{n:131,p:'Arda Güler',c:'Real Madrid'},{n:132,p:'Kylian Mbappé',c:'Real Madrid'},{n:133,p:'Rodrygo',c:'Real Madrid'},{n:134,p:'Endrick',c:'Real Madrid'},{n:135,p:'Vini Jr.',c:'Real Madrid'},
+    {n:136,p:'Team Badge',c:'Atlético'},{n:137,p:'Jan Oblak',c:'Atlético'},{n:138,p:'José M. Giménez',c:'Atlético'},{n:139,p:'Koke',c:'Atlético'},{n:140,p:'Conor Gallagher',c:'Atlético'},{n:141,p:'Pablo Barrios',c:'Atlético'},{n:142,p:'Marcos Llorente',c:'Atlético'},{n:143,p:'Antoine Griezmann',c:'Atlético'},{n:144,p:'Julián Alvarez',c:'Atlético'},
+    {n:145,p:'Team Badge',c:'Stuttgart'},{n:146,p:'Alexander Nübel',c:'Stuttgart'},{n:147,p:'Josha Vagnoman',c:'Stuttgart'},{n:148,p:'Max Mittelstädt',c:'Stuttgart'},{n:149,p:'Jeff Chabot',c:'Stuttgart'},{n:150,p:'Atakan Karazor',c:'Stuttgart'},{n:151,p:'Angelo Stiller',c:'Stuttgart'},{n:152,p:'Deniz Undav',c:'Stuttgart'},{n:153,p:'Ermedin Demirovic',c:'Stuttgart'},
+    {n:154,p:'Team Badge',c:'Bayern München'},{n:155,p:'Manuel Neuer',c:'Bayern München'},{n:156,p:'Josip Stanisic',c:'Bayern München'},{n:157,p:'Kim Min-Jae',c:'Bayern München'},{n:158,p:'Alphonso Davies',c:'Bayern München'},{n:159,p:'Dayot Upamecano',c:'Bayern München'},{n:160,p:'R. Guerreiro',c:'Bayern München'},{n:161,p:'Jonathan Tah',c:'Bayern München'},{n:162,p:'Hiroki Ito',c:'Bayern München'},{n:163,p:'Joshua Kimmich',c:'Bayern München'},{n:164,p:'João Palhinha',c:'Bayern München'},{n:165,p:'Konrad Laimer',c:'Bayern München'},{n:166,p:'Aleksandr Pavlovic',c:'Bayern München'},{n:167,p:'Leon Goretzka',c:'Bayern München'},{n:168,p:'Michael Olise',c:'Bayern München'},{n:169,p:'Jamal Musiala',c:'Bayern München'},{n:170,p:'Serge Gnabry',c:'Bayern München'},{n:171,p:'Harry Kane',c:'Bayern München'},
+    {n:172,p:'Team Badge',c:'Leverkusen'},{n:173,p:'Lukas Hradecky',c:'Leverkusen'},{n:174,p:'Alejandro Grimaldo',c:'Leverkusen'},{n:175,p:'Piero Hincapié',c:'Leverkusen'},{n:176,p:'Robert Andrich',c:'Leverkusen'},{n:177,p:'Exequiel Palacios',c:'Leverkusen'},{n:178,p:'Granit Xhaka',c:'Leverkusen'},{n:179,p:'Aleix García',c:'Leverkusen'},{n:180,p:'Patrik Schick',c:'Leverkusen'},
+    {n:181,p:'Team Badge',c:'E. Frankfurt'},{n:182,p:'Kevin Trapp',c:'E. Frankfurt'},{n:183,p:'Robin Koch',c:'E. Frankfurt'},{n:184,p:'R. Kristensen',c:'E. Frankfurt'},{n:185,p:'Arthur Theate',c:'E. Frankfurt'},{n:186,p:'Mario Götze',c:'E. Frankfurt'},{n:187,p:'Hugo Larsson',c:'E. Frankfurt'},{n:188,p:'Ellyes Skhiri',c:'E. Frankfurt'},{n:189,p:'Hugo Ekitike',c:'E. Frankfurt'},
+    {n:190,p:'Team Badge',c:'Dortmund'},{n:191,p:'Gregor Kobel',c:'Dortmund'},{n:192,p:'Nico Schlotterbeck',c:'Dortmund'},{n:193,p:'Waldemar Anton',c:'Dortmund'},{n:194,p:'Marcel Sabitzer',c:'Dortmund'},{n:195,p:'Emre Can',c:'Dortmund'},{n:196,p:'Julian Brandt',c:'Dortmund'},{n:197,p:'Maximilian Beier',c:'Dortmund'},{n:198,p:'Serhou Guirassy',c:'Dortmund'},
+    {n:199,p:'Team Badge',c:'Sporting CP'},{n:200,p:'Ousmane Diomande',c:'Sporting CP'},{n:201,p:'Zeno Debast',c:'Sporting CP'},{n:202,p:'Gonçalo Inácio',c:'Sporting CP'},{n:203,p:'Morten Hjulmand',c:'Sporting CP'},{n:204,p:'Pedro Gonçalves',c:'Sporting CP'},{n:205,p:'Viktor Gyökeres',c:'Sporting CP'},{n:206,p:'Francisco Trincão',c:'Sporting CP'},{n:207,p:'Geovany Quenda',c:'Sporting CP'},
+    {n:208,p:'Team Badge',c:'Benfica'},{n:209,p:'Antonio Silva',c:'Benfica'},{n:210,p:'Nicolas Otamendi',c:'Benfica'},{n:211,p:'G. Prestianni',c:'Benfica'},{n:212,p:'Fredrik Aursnes',c:'Benfica'},{n:213,p:'Florentino',c:'Benfica'},{n:214,p:'A. Schjelderup',c:'Benfica'},{n:215,p:'Kerem Aktürkoglu',c:'Benfica'},{n:216,p:'Vangelis Pavlidis',c:'Benfica'},
+    {n:217,p:'Team Badge',c:'AFC Ajax'},{n:218,p:'Remko Pasveer',c:'AFC Ajax'},{n:219,p:'Jorrel Hato',c:'AFC Ajax'},{n:220,p:'Youri Baas',c:'AFC Ajax'},{n:221,p:'Youri Regeer',c:'AFC Ajax'},{n:222,p:'Davy Klaassen',c:'AFC Ajax'},{n:223,p:'Kenneth Taylor',c:'AFC Ajax'},{n:224,p:'Brian Brobbey',c:'AFC Ajax'},{n:225,p:'Mika Godts',c:'AFC Ajax'},
+    {n:226,p:'Team Badge',c:'PSG'},{n:227,p:'Gianluigi Donnarumma',c:'PSG'},{n:228,p:'Marquinhos',c:'PSG'},{n:229,p:'Willian Pacho',c:'PSG'},{n:230,p:'Nuno Mendes',c:'PSG'},{n:231,p:'Lucas Beraldo',c:'PSG'},{n:232,p:'Achraf Hakimi',c:'PSG'},{n:233,p:'Lucas Hernández',c:'PSG'},{n:234,p:'João Neves',c:'PSG'},{n:235,p:'W. Zaïre-Emery',c:'PSG'},{n:236,p:'Vitinha',c:'PSG'},{n:237,p:'Fabián Ruiz',c:'PSG'},{n:238,p:'Lee Kang-In',c:'PSG'},{n:239,p:'Désiré Doué',c:'PSG'},{n:240,p:'Bradley Barcola',c:'PSG'},{n:241,p:'Khvicha Kvaratskhelia',c:'PSG'},{n:242,p:'Ousmane Dembélé',c:'PSG'},{n:243,p:'Gonçalo Ramos',c:'PSG'},
+    {n:244,p:'Team Badge',c:'Napoli'},{n:245,p:'Alex Meret',c:'Napoli'},{n:246,p:'Giovanni Di Lorenzo',c:'Napoli'},{n:247,p:'A. Buongiorno',c:'Napoli'},{n:248,p:'Billy Gilmour',c:'Napoli'},{n:249,p:'Zambo Anguissa',c:'Napoli'},{n:250,p:'Scott McTominay',c:'Napoli'},{n:251,p:'Romelu Lukaku',c:'Napoli'},{n:252,p:'Matteo Politano',c:'Napoli'},
+    {n:253,p:'Team Badge',c:'Internazionale'},{n:254,p:'Yann Sommer',c:'Internazionale'},{n:255,p:'Alessandro Bastoni',c:'Internazionale'},{n:256,p:'Federico Dimarco',c:'Internazionale'},{n:257,p:'Denzel Dumfries',c:'Internazionale'},{n:258,p:'Nicolò Barella',c:'Internazionale'},{n:259,p:'Hakan Çalhanoglu',c:'Internazionale'},{n:260,p:'Lautaro Martínez',c:'Internazionale'},{n:261,p:'Marcus Thuram',c:'Internazionale'},
+    {n:262,p:'Team Badge',c:'Juventus'},{n:263,p:'Michele Di Gregorio',c:'Juventus'},{n:264,p:'Pierre Kalulu',c:'Juventus'},{n:265,p:'Andrea Cambiaso',c:'Juventus'},{n:266,p:'Manuel Locatelli',c:'Juventus'},{n:267,p:'Teun Koopmeiners',c:'Juventus'},{n:268,p:'Weston McKennie',c:'Juventus'},{n:269,p:'Khéphren Thuram',c:'Juventus'},{n:270,p:'Kenan Yildiz',c:'Juventus'},
+    {n:271,p:'Team Badge',c:'Bologna'},{n:272,p:'Lukasz Skorupski',c:'Bologna'},{n:273,p:'Juan Miranda',c:'Bologna'},{n:274,p:'Lewis Ferguson',c:'Bologna'},{n:275,p:'Remo Freuler',c:'Bologna'},{n:276,p:'Jens Odgaard',c:'Bologna'},{n:277,p:'Dan Ndoye',c:'Bologna'},{n:278,p:'Riccardo Orsolini',c:'Bologna'},{n:279,p:'Santiago Castro',c:'Bologna'},
+    {n:280,p:'Team Badge',c:'Fiorentina'},{n:281,p:'David De Gea',c:'Fiorentina'},{n:282,p:'Luca Ranieri',c:'Fiorentina'},{n:283,p:'Dodô',c:'Fiorentina'},{n:284,p:'Pietro Comuzzo',c:'Fiorentina'},{n:285,p:'R. Mandragora',c:'Fiorentina'},{n:286,p:'Nicolò Fagioli',c:'Fiorentina'},{n:287,p:'Cher Ndour',c:'Fiorentina'},{n:288,p:'Moise Kean',c:'Fiorentina'},
+    {n:289,p:'Team Badge',c:'FC Salzburg'},{n:290,p:'Alexander Schlager',c:'FC Salzburg'},{n:291,p:'Samson Baidoo',c:'FC Salzburg'},{n:292,p:'Aleksa Terzic',c:'FC Salzburg'},{n:293,p:'Mads Bidstrup',c:'FC Salzburg'},{n:294,p:'Oscar Gloukh',c:'FC Salzburg'},{n:295,p:'Bobby Clark',c:'FC Salzburg'},{n:296,p:'Dorgeles Nene',c:'FC Salzburg'},{n:297,p:'Karim Konate',c:'FC Salzburg'},
+    {n:298,p:'Team Badge',c:'Celtic FC'},{n:299,p:'Kasper Schmeichel',c:'Celtic FC'},{n:300,p:'C. Carter-Vickers',c:'Celtic FC'},{n:301,p:'Callum McGregor',c:'Celtic FC'},{n:302,p:'Daizen Maeda',c:'Celtic FC'},
+    {n:303,p:'Team Badge',c:'Athletic Club'},{n:304,p:'Unai Simón',c:'Athletic Club'},{n:305,p:'Daniel Vivian',c:'Athletic Club'},{n:306,p:'Iñaki Williams',c:'Athletic Club'},
+    {n:307,p:'Team Badge',c:'Rangers FC'},{n:308,p:'Jack Butland',c:'Rangers FC'},{n:309,p:'James Tavernier',c:'Rangers FC'},{n:310,p:'Robin Pröpper',c:'Rangers FC'},{n:311,p:'Nedim Bajrami',c:'Rangers FC'},
+    {n:312,p:'Team Badge',c:'FC Porto'},{n:313,p:'Diogo Costa',c:'FC Porto'},{n:314,p:'Alan Varela',c:'FC Porto'},{n:315,p:'Samu Aghehowa',c:'FC Porto'},
+  ]},
+  {id:'motm',name:'Man of the Match Wildcard',acc:'a-motm',type:'motm',cards:[
+    {n:316,p:'Jeremie Frimpong',c:'Liverpool'},{n:317,p:'William Saliba',c:'Arsenal'},{n:318,p:'Joško Gvardiol',c:'Man City'},{n:319,p:'Reece James',c:'Chelsea'},{n:320,p:'Dan Burn',c:'Newcastle'},{n:321,p:'Pau Torres',c:'Aston Villa'},{n:322,p:'Elliot Anderson',c:"Nott'm Forest"},{n:323,p:'Pedro Porro',c:'Tottenham'},{n:324,p:'Pedri',c:'Barcelona'},{n:325,p:'Jude Bellingham',c:'Real Madrid'},{n:326,p:'J.M. Giménez',c:'Atlético'},{n:327,p:'Oihan Sancet',c:'Athletic Club'},{n:328,p:'Gorka Guruzeta',c:'Athletic Club'},{n:329,p:'Alphonso Davies',c:'Bayern'},{n:330,p:'A. Grimaldo',c:'Leverkusen'},{n:331,p:'Emre Can',c:'Dortmund'},{n:332,p:'Nuno Mendes',c:'PSG'},{n:333,p:'Zeno Debast',c:'Sporting CP'},{n:334,p:'João Mário',c:'Juventus'},{n:335,p:'Youri Baas',c:'Ajax'},{n:336,p:'David Neres',c:'Napoli'},{n:337,p:'Federico Dimarco',c:'Inter'},{n:338,p:'M. Di Gregorio',c:'Juventus'},{n:339,p:'Juan Miranda',c:'Bologna'},{n:340,p:'Dodô',c:'Fiorentina'},{n:341,p:'Arthur Theate',c:'E. Frankfurt'},{n:342,p:'Cyriel Dessers',c:'Rangers FC'},
+  ]},
+  {id:'cup',name:'Cup Champion',acc:'a-cup',type:'cup',cards:[
+    {n:343,p:'Virgil van Dijk',c:'Liverpool'},{n:344,p:'Xabi Alonso',c:'Liverpool'},{n:345,p:'Rúben Dias',c:'Man City'},{n:346,p:'Ashley Cole',c:'Arsenal'},{n:347,p:'Frank Lampard',c:'Chelsea'},{n:348,p:'Fernando Torres',c:'Chelsea'},{n:349,p:'Xavi Hernández',c:'Barcelona'},{n:350,p:'Andrés Iniesta',c:'Barcelona'},{n:351,p:'Lionel Messi',c:'Barcelona'},{n:352,p:'Daniel Carvajal',c:'Real Madrid'},{n:353,p:'Toni Kroos',c:'Real Madrid'},{n:354,p:'Raúl',c:'Real Madrid'},{n:355,p:'Diego Godin',c:'Atlético'},{n:356,p:'A. Griezmann',c:'Atlético'},{n:357,p:'Manuel Neuer',c:'Bayern'},{n:358,p:'B. Schweinsteiger',c:'Bayern'},{n:359,p:"Samuel Eto'o",c:'Inter'},{n:360,p:'A. Del Piero',c:'Juventus'},
+  ]},
+  {id:'hero',name:'All-Action Hero',acc:'a-hero',type:'hero',cards:[
+    {n:361,p:'Ryan Gravenberch',c:'Liverpool'},{n:362,p:'Mikel Merino',c:'Arsenal'},{n:363,p:'Rodri',c:'Man City'},{n:364,p:'Tosin Adarabioyo',c:'Chelsea'},{n:365,p:'Chris Wood',c:"Nott'm Forest"},{n:366,p:'Brennan Johnson',c:'Tottenham'},{n:367,p:'Frenkie de Jong',c:'Barcelona'},{n:368,p:'Koke',c:'Atlético'},{n:369,p:'Iñaki Williams',c:'Athletic Club'},{n:370,p:'Mario Götze',c:'E. Frankfurt'},{n:371,p:'Marcel Sabitzer',c:'Dortmund'},{n:372,p:'Vitinha',c:'PSG'},{n:373,p:'Gonçalo Inácio',c:'Sporting CP'},{n:374,p:'Kenneth Taylor',c:'Ajax'},{n:375,p:'Weston McKennie',c:'Juventus'},{n:376,p:'Riccardo Orsolini',c:'Bologna'},{n:377,p:'Daizen Maeda',c:'Celtic FC'},{n:378,p:'M. Diomande',c:'Rangers FC'},
+  ]},
+  {id:'heritage',name:'Heritage',acc:'a-heritage',type:'heritage',cards:[
+    {n:379,p:'Ibrahima Konaté',c:'Liverpool'},{n:380,p:'Nicolas Jackson',c:'Chelsea'},{n:381,p:'Donyell Malen',c:'Aston Villa'},{n:382,p:'Micky van de Ven',c:'Tottenham'},{n:383,p:'Dani Olmo',c:'Barcelona'},{n:384,p:'A. Tchouaméni',c:'Real Madrid'},{n:385,p:'Pepê',c:'FC Porto'},{n:386,p:'A. Buongiorno',c:'Napoli'},{n:387,p:'Andrea Cambiaso',c:'Juventus'},{n:388,p:'David Raya',c:'Arsenal'},{n:389,p:'Jan Oblak',c:'Atlético'},{n:390,p:'Unai Simón',c:'Athletic Club'},{n:391,p:'Kevin Trapp',c:'E. Frankfurt'},{n:392,p:'Gregor Kobel',c:'Dortmund'},{n:393,p:'G. Donnarumma',c:'PSG'},{n:394,p:'Yann Sommer',c:'Inter'},{n:395,p:'Manuel Neuer',c:'Bayern'},{n:396,p:'K. Schmeichel',c:'Celtic FC'},{n:397,p:'Bruno Guimarães',c:'Newcastle'},{n:398,p:'Ryan Yates',c:"Nott'm Forest"},{n:399,p:'Atakan Karazor',c:'Stuttgart'},{n:400,p:'Morten Hjulmand',c:'Sporting CP'},{n:401,p:'Bernardo Silva',c:'Man City'},{n:402,p:'Lewis Ferguson',c:'Bologna'},{n:403,p:'Luca Ranieri',c:'Fiorentina'},{n:404,p:'Mads Bidstrup',c:'FC Salzburg'},{n:405,p:'James Tavernier',c:'Rangers FC'},
+  ]},
+  {id:'counter',name:'Counter Attax',acc:'a-counter',type:'counter',cards:[
+    {n:406,p:'Harvey Elliott',c:'Liverpool'},{n:407,p:'Mohamed Salah',c:'Liverpool'},{n:408,p:'Erling Haaland',c:'Man City'},{n:409,p:'Fernando Torres',c:'Atlético'},{n:410,p:'Ollie Watkins',c:'Aston Villa'},{n:411,p:'Endrick',c:'Real Madrid'},{n:412,p:'Julián Alvarez',c:'Atlético'},{n:413,p:'Ousmane Dembélé',c:'PSG'},{n:414,p:'Weston McKennie',c:'Juventus'},
+  ]},
+  {id:'show',name:'Showboat',acc:'a-show',type:'show',cards:[
+    {n:415,p:'Roberto Firmino',c:'Liverpool'},{n:416,p:'Eden Hazard',c:'Chelsea'},{n:417,p:'Ronaldinho',c:'Barcelona'},{n:418,p:'Ronaldo',c:'Real Madrid'},{n:419,p:'David Villa',c:'Man City'},{n:420,p:'Franck Ribéry',c:'Bayern'},{n:421,p:'Dimitar Berbatov',c:'Tottenham'},{n:422,p:'Adriano',c:'Inter'},{n:423,p:'Zinedine Zidane',c:'Real Madrid'},
+  ]},
+  {id:'mem',name:'Magic Memories',acc:'a-mem',type:'mem',cards:[
+    {n:424,p:'Jerzy Dudek',c:'Liverpool'},{n:425,p:'Rodri',c:'Man City'},{n:426,p:'Didier Drogba',c:'Chelsea'},{n:427,p:'Morgan Rogers',c:'Aston Villa'},{n:428,p:'Brennan Johnson',c:'Tottenham'},{n:429,p:'David Villa',c:'Man City'},{n:430,p:'Lionel Messi',c:'Barcelona'},{n:431,p:'Neymar Jr.',c:'PSG'},{n:432,p:'Gareth Bale',c:'Real Madrid'},{n:433,p:'Rodrygo',c:'Real Madrid'},{n:434,p:'A. Griezmann',c:'Atlético'},{n:435,p:'Joshua Kimmich',c:'Bayern'},{n:436,p:'Harry Kane',c:'Bayern'},{n:437,p:'Patrik Schick',c:'Leverkusen'},{n:438,p:'G. Donnarumma',c:'PSG'},{n:439,p:'Francesco Acerbi',c:'Inter'},{n:440,p:'S. Nakamura',c:'Celtic FC'},{n:441,p:'James Tavernier',c:'Rangers FC'},
+  ]},
+  {id:'stealth',name:'Stealth Strike',acc:'a-stealth',type:'stealth',cards:[
+    {n:442,p:'Cody Gakpo',c:'Liverpool'},{n:443,p:'Kai Havertz',c:'Arsenal'},{n:444,p:'Omar Marmoush',c:'Man City'},{n:445,p:'Cole Palmer',c:'Chelsea'},{n:446,p:'Anthony Gordon',c:'Newcastle'},{n:447,p:'Dominic Solanke',c:'Tottenham'},{n:448,p:'Lamine Yamal',c:'Barcelona'},{n:449,p:'Vini Jr.',c:'Real Madrid'},{n:450,p:'A. Griezmann',c:'Atlético'},{n:451,p:'Nico Williams',c:'Athletic Club'},{n:452,p:'Michael Olise',c:'Bayern'},{n:453,p:'Deniz Undav',c:'Stuttgart'},{n:454,p:'Bradley Barcola',c:'PSG'},{n:455,p:'Romelu Lukaku',c:'Napoli'},{n:456,p:'Denzel Dumfries',c:'Inter'},{n:457,p:'Moise Kean',c:'Fiorentina'},{n:458,p:'Samu Aghehowa',c:'FC Porto'},{n:459,p:'Conrad Harder',c:'Sporting CP'},
+  ]},
+  {id:'c100',name:'100 Club',acc:'a-100',type:'t-100',cards:[
+    {n:460,p:'Gianluigi Donnarumma',c:'PSG'},{n:461,p:'Trent Alexander-Arnold',c:'Real Madrid'},{n:462,p:'Denzel Dumfries',c:'Inter'},{n:463,p:'Declan Rice',c:'Arsenal'},{n:464,p:'Pedri',c:'Barcelona'},{n:465,p:'João Neves',c:'PSG'},{n:466,p:'Mohamed Salah',c:'Liverpool'},{n:467,p:'(Unknown)',c:'100 Club'},{n:468,p:'Ousmane Dembélé',c:'PSG · Unbeatable 101'},
+  ]},
+  {id:'rare',name:'Black Edge / Infinity / Hall of Fame',acc:'a-rare',type:'rare',cards:[
+    {n:'BE1',p:'Virgil van Dijk',c:'Liverpool · Black Edge'},{n:'BE2',p:'Bukayo Saka',c:'Arsenal · Black Edge'},{n:'BE3',p:'Lamine Yamal',c:'Barcelona · Black Edge'},{n:'BE4',p:'Rodrygo',c:'Real Madrid · Black Edge'},{n:'BE5',p:'Julián Alvarez',c:'Atlético · Black Edge'},{n:'BE6',p:'Joshua Kimmich',c:'Bayern · Black Edge'},{n:'BE7',p:'Serhou Guirassy',c:'Dortmund · Black Edge'},{n:'BE8',p:'Khvicha Kvaratskhelia',c:'PSG · Black Edge'},{n:'BE9',p:'Marcus Thuram',c:'Inter · Black Edge'},
+    {n:'IN1',p:'Mohamed Salah',c:'Liverpool · Infinity'},{n:'IN2',p:'Bukayo Saka',c:'Arsenal · Infinity'},{n:'IN3',p:'Erling Haaland',c:'Man City · Infinity'},{n:'IN4',p:'Robert Lewandowski',c:'Barcelona · Infinity'},{n:'IN5',p:'Kylian Mbappé',c:'Real Madrid · Infinity'},{n:'IN6',p:'Jude Bellingham',c:'Real Madrid · Infinity'},{n:'IN7',p:'Jamal Musiala',c:'Bayern · Infinity'},{n:'IN8',p:'Vitinha',c:'PSG · Infinity'},{n:'IN9',p:'Lautaro Martínez',c:'Inter · Infinity'},
+    {n:'HOF1',p:'Steven Gerrard',c:'Liverpool · Hall of Fame'},{n:'HOF2',p:'Didier Drogba',c:'Chelsea · Hall of Fame'},{n:'HOF3',p:'Gareth Bale',c:'Real Madrid · Hall of Fame'},{n:'HOF4',p:'Neymar Jr.',c:'Barcelona · Hall of Fame'},{n:'HOF5',p:'B. Schweinsteiger',c:'Bayern · Hall of Fame'},{n:'HOF6',p:'Wesley Sneijder',c:'Inter · Hall of Fame'},{n:'HOF7',p:'Ronaldinho',c:'Barcelona · Fan Award'},
+  ]},
+  {id:'chrome',name:'Chrome Award Winner',acc:'a-rare',type:'rare',cards:[
+    {n:'CA1',p:'Raphinha',c:'MVP'},{n:'CA2',p:'Désiré Doué',c:'Best New Player'},{n:'CA3',p:'Lamine Yamal',c:'Amazing Assist'},{n:'CA4',p:'Julián Alvarez',c:'Glorious Goal'},{n:'CA5',p:'G. Donnarumma',c:'Super Save'},{n:'CA6',p:'Mohamed Salah',c:'Best Celebration'},{n:'CA7',p:'Harry Kane',c:'King of Headers'},{n:'CA8',p:'Achraf Hakimi',c:'Fastest Player'},{n:'CA9',p:'Serhou Guirassy',c:'Top Scorer'},{n:'CA10',p:'João Neves',c:'Endless Energy'},{n:'CA11',p:'Raphinha',c:'Long Shot Master'},{n:'CA12',p:'Vitinha',c:'Pass Master'},{n:'CA13',p:'Davide Frattesi',c:'Instant Impact'},{n:'CA14',p:'Declan Rice',c:'Freekick Wonder'},{n:'CA15',p:'Vini Jr.',c:'Dribble King'},{n:'CA16',p:'Jude Bellingham',c:'Last-Minute Hero'},{n:'CA17',p:'Alisson Becker',c:'Away Expert'},{n:'CA18',p:'Marquinhos',c:'Captain Fantastic'},
+  ]},
+  {id:'tin',name:'Gladiators (Mega Tin)',acc:'a-tin',type:'tin',cards:[
+    {n:'GLE1',p:'Erling Haaland',c:'Man City · Centurions'},{n:'GLE2',p:'Raphinha',c:'Barcelona · Centurions'},{n:'GLE3',p:'Scott McTominay',c:'Napoli · Centurions'},{n:'GLE4',p:'Virgil van Dijk',c:'Liverpool · Warriors'},{n:'GLE5',p:'Jude Bellingham',c:'Real Madrid · Warriors'},{n:'GLE6',p:'Lautaro Martínez',c:'Inter · Warriors'},{n:'GLE7',p:'Cole Palmer',c:'Chelsea · Spartans'},{n:'GLE8',p:'Harry Kane',c:'Bayern · Spartans'},{n:'GLE9',p:'Ousmane Dembélé',c:'PSG · Spartans'},{n:'GLE10',p:'Declan Rice',c:'Arsenal · Battlers'},{n:'GLE11',p:'Conor Gallagher',c:'Atlético · Battlers'},{n:'GLE12',p:'Granit Xhaka',c:'Leverkusen · Battlers'},
+  ]},
+  {id:'worldies',name:'Worldies (Booster Tin)',acc:'a-tin',type:'tin',cards:[
+    {n:'WLE1',p:'Omar Marmoush',c:'Man City · World Beaters'},{n:'WLE2',p:'T. Alexander-Arnold',c:'Real Madrid · World Beaters'},{n:'WLE3',p:'Michael Olise',c:'Bayern · World Beaters'},{n:'WLE4',p:'Alexander Isak',c:'Newcastle · Goalscorers'},{n:'WLE5',p:'Julián Alvarez',c:'Atlético · Goalscorers'},{n:'WLE6',p:'Romelu Lukaku',c:'Napoli · Goalscorers'},{n:'WLE7',p:'Bukayo Saka',c:'Arsenal · Homegrown'},{n:'WLE8',p:'Lamine Yamal',c:'Barcelona · Homegrown'},{n:'WLE9',p:'Federico Dimarco',c:'Inter · Homegrown'},{n:'WLE10',p:'Florian Wirtz',c:'Liverpool · Int. Icons'},{n:'WLE11',p:'Kylian Mbappé',c:'Real Madrid · Int. Icons'},{n:'WLE12',p:'K. Kvaratskhelia',c:'PSG · Int. Icons'},
+  ]},
+  {id:'extras',name:'Exclusive & Ultra-Rare',acc:'a-extra',type:'extra',cards:[
+    {n:'BM1',p:'Rodri',c:'Man City · Ball Master'},{n:'BM2',p:'Mohamed Salah',c:'Liverpool · Ball Master'},{n:'BM3',p:'Vini Jr.',c:'Real Madrid · Ball Master'},{n:'BM4',p:'Jamal Musiala',c:'Bayern · Ball Master'},
+    {n:'GD1',p:'Phil Foden',c:'Man City · The Graduates'},{n:'GD2',p:'Reece James',c:'Chelsea · The Graduates'},{n:'GD3',p:'Lionel Messi',c:'Barcelona · The Graduates'},{n:'GD4',p:'Philipp Lahm',c:'Bayern · The Graduates'},
+    {n:'FIRE',p:'Lamine Yamal',c:'Fire — 1:250 packs'},{n:'ICE',p:'Cole Palmer',c:'Ice — 1:250 packs'},{n:'LC',p:'Ronaldinho & Neymar Jr.',c:'Lethal Combo — 1:500'},{n:'LC-AU',p:'Ronaldinho & Neymar Jr.',c:'Lethal Combo AUTO'},{n:'MAW',p:'Phil Foden',c:'Design Your Own Winner'},{n:'T1',p:'Tactic Card',c:'Gameplay'},
+  ]},
+];
+
+/* ══════════════════════════════════════════════════════
+   ENCODING (bitfield → base64url)
+══════════════════════════════════════════════════════ */
+const MASTER = [];
+SETS.forEach(s => s.cards.forEach(c => MASTER.push(s.id + ':' + c.n)));
+const TOTAL = MASTER.length;
+
+function encode(gotSet) {
+  const bytes = new Uint8Array(Math.ceil(MASTER.length / 8));
+  MASTER.forEach((k, i) => { if (gotSet.has(k)) bytes[i >> 3] |= 1 << (i & 7); });
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+}
+
+function decode(str) {
+  try {
+    const bin = atob(str.replace(/-/g,'+').replace(/_/g,'/'));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const s = new Set();
+    MASTER.forEach((k, i) => { if (bytes[i >> 3] & (1 << (i & 7))) s.add(k); });
+    return s;
+  } catch { return null; }
+}
+
+/* ══════════════════════════════════════════════════════
+   MULTI-USER STORAGE
+  Each user's collection is stored under: ma2526_u_{slug}
+  An index of all slugs is stored under: ma2526_index
+══════════════════════════════════════════════════════ */
+const IDX_KEY = 'ma2526_index';
+
+function slugify(name) {
+  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
+}
+function userKey(slug) { return 'ma2526_u_' + slug; }
+
+function getIndex() {
+  try { return JSON.parse(localStorage.getItem(IDX_KEY) || '[]'); } catch { return []; }
+}
+
+function saveIndex(idx) {
+  localStorage.setItem(IDX_KEY, JSON.stringify(idx));
+}
+
+function loadUser(slug) {
+  try {
+    const r = localStorage.getItem(userKey(slug));
+    if (r) return new Set(JSON.parse(r));
+  } catch {}
+  return new Set();
+}
+
+function saveUser(slug, gotSet) {
+  localStorage.setItem(userKey(slug), JSON.stringify([...gotSet]));
+  // update index entry
+  let idx = getIndex();
+  const existing = idx.find(e => e.slug === slug);
+  if (existing) {
+    existing.count = gotSet.size;
+    existing.updated = Date.now();
+  } else {
+    idx.push({ slug, name: currentName, count: gotSet.size, created: Date.now(), updated: Date.now() });
+  }
+  // keep max 20 entries, most recent first
+  idx.sort((a, b) => b.updated - a.updated);
+  idx = idx.slice(0, 20);
+  saveIndex(idx);
+}
+
+function deleteUser(slug) {
+  localStorage.removeItem(userKey(slug));
+  const idx = getIndex().filter(e => e.slug !== slug);
+  saveIndex(idx);
+}
+
+/* ══════════════════════════════════════════════════════
+   APP STATE
+══════════════════════════════════════════════════════ */
+let got = new Set();
+let filt = 'all';
+let readOnly = false;
+let currentSlug = null;
+let currentName = '';
+
+/* ══════════════════════════════════════════════════════
+   HOME SCREEN
+══════════════════════════════════════════════════════ */
+function showHome() {
+  document.getElementById('home').classList.add('active');
+  document.getElementById('tracker').classList.remove('active');
+  renderSavedList();
+}
+
+function showTracker() {
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('tracker').classList.add('active');
+}
+
+function goHome() {
+  history.pushState(null, '', window.location.pathname);
+  readOnly = false;
+  got = new Set();
+  currentSlug = null;
+  currentName = '';
+  showHome();
+}
+
+function openCollection() {
+  const nameInput = document.getElementById('name-input');
+  const name = nameInput.value.trim();
+  if (!name) { nameInput.focus(); nameInput.style.borderColor = 'var(--red)'; return; }
+  nameInput.style.borderColor = '';
+  const slug = slugify(name);
+  currentName = name;
+  currentSlug = slug;
+  got = loadUser(slug);
+  readOnly = false;
+  launchTracker();
+}
+
+document.getElementById('name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') openCollection();
+});
+document.getElementById('name-input').addEventListener('input', e => {
+  e.target.style.borderColor = '';
+});
+
+function renderSavedList() {
+  const idx = getIndex();
+  const container = document.getElementById('home-saved');
+  const list = document.getElementById('saved-list');
+  if (!idx.length) { container.style.display = 'none'; return; }
+  container.style.display = 'block';
+  list.innerHTML = '';
+  idx.forEach(entry => {
+    const pct = Math.round((entry.count / TOTAL) * 100);
+    const item = document.createElement('div');
+    item.className = 'saved-item';
+    item.innerHTML = `
+      <div class="saved-avatar">${entry.name[0].toUpperCase()}</div>
+      <div>
+        <div class="saved-name">${entry.name}</div>
+        <div class="saved-meta">${entry.count} / ${TOTAL} cards · ${pct}% complete</div>
+      </div>
+      <button class="saved-open" onclick="loadSaved('${entry.slug}','${entry.name.replace(/'/g,"\\'")}')">Open</button>
+      <button class="saved-del" title="Delete this collection" onclick="deleteSaved(event,'${entry.slug}')">🗑</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function loadSaved(slug, name) {
+  currentSlug = slug;
+  currentName = name;
+  got = loadUser(slug);
+  readOnly = false;
+  launchTracker();
+}
+
+function deleteSaved(e, slug) {
+  e.stopPropagation();
+  if (confirm('Delete this collection? This cannot be undone.')) {
+    deleteUser(slug);
+    renderSavedList();
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   TRACKER LAUNCH
+══════════════════════════════════════════════════════ */
+function launchTracker() {
+  // Set up UI for owner vs viewer
+  const hdrName = document.getElementById('hdr-name');
+  const roBar = document.getElementById('ro-bar');
+  const rstBtn = document.getElementById('rst-btn');
+  const ftxt = document.getElementById('ftxt');
+
+  if (readOnly) {
+    hdrName.innerHTML = `<span>Shared Collection</span>`;
+    roBar.classList.add('show');
+    rstBtn.style.display = 'none';
+    ftxt.textContent = 'Viewing a shared collection — read only';
+  } else {
+    hdrName.innerHTML = `<span style="color:var(--gold)">${currentName}</span>'s Collection`;
+    roBar.classList.remove('show');
+    rstBtn.style.display = '';
+    ftxt.textContent = 'Click any card to mark as collected · Saves automatically';
+  }
+
+  document.getElementById('srch').value = '';
+  filt = 'all';
+  document.querySelectorAll('.fb').forEach((b, i) => b.classList.toggle('act', i === 0));
+
+  updateStats();
+  renderAll();
+  showTracker();
+}
+
+/* ══════════════════════════════════════════════════════
+   SAVE
+══════════════════════════════════════════════════════ */
+function save() {
+  if (readOnly || !currentSlug) return;
+  saveUser(currentSlug, got);
+  const el = document.getElementById('svst');
+  el.classList.add('vis');
+  clearTimeout(window._st);
+  window._st = setTimeout(() => el.classList.remove('vis'), 2000);
+}
+
+/* ══════════════════════════════════════════════════════
+   STATS
+══════════════════════════════════════════════════════ */
+function countSets(ids) {
+  let g = 0, t = 0;
+  SETS.filter(s => ids.includes(s.id)).forEach(s => {
+    t += s.cards.length;
+    g += s.cards.filter(c => got.has(s.id + ':' + c.n)).length;
+  });
+  return { g, t };
+}
+
+function updateStats() {
+  const c = got.size, m = TOTAL - c, pct = Math.round((c / TOTAL) * 100);
+  document.getElementById('sc').textContent = c;
+  document.getElementById('sm').textContent = m;
+  document.getElementById('pf').style.width = pct + '%';
+  document.getElementById('pl').textContent = c + ' / ' + TOTAL;
+  document.getElementById('d-got').textContent = c;
+  document.getElementById('d-miss').textContent = m;
+  document.getElementById('d-pct').textContent = pct + '%';
+  const base = countSets(['base']);
+  document.getElementById('d-base').textContent = base.g;
+  document.getElementById('d-base-s').textContent = 'of ' + base.t;
+  const ins = countSets(['motm','cup','hero','heritage','counter','show','mem','stealth','c100']);
+  document.getElementById('d-ins').textContent = ins.g;
+  document.getElementById('d-ins-s').textContent = 'of ' + ins.t;
+  const rare = countSets(['rare','chrome','tin','worldies','extras']);
+  document.getElementById('d-rare').textContent = rare.g;
+  document.getElementById('d-rare-s').textContent = 'of ' + rare.t;
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER
+══════════════════════════════════════════════════════ */
+const chkSVG = `<svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function setF(f, btn) {
+  filt = f;
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  renderAll();
+}
+
+function toggle(key) {
+  if (readOnly) return;
+  if (got.has(key)) got.delete(key); else got.add(key);
+  save(); updateStats(); renderAll();
+}
+
+function doReset() {
+  if (readOnly) return;
+  if (confirm('Reset your entire collection? This cannot be undone.')) {
+    got.clear(); save(); updateStats(); renderAll();
+  }
+}
+
+function renderAll() {
+  const q = document.getElementById('srch').value.trim().toLowerCase();
+  const con = document.getElementById('container');
+  con.innerHTML = '';
+
+  SETS.forEach(set => {
+    let cards = set.cards;
+    if (q) cards = cards.filter(c =>
+      String(c.n).toLowerCase().includes(q) ||
+      c.p.toLowerCase().includes(q) ||
+      c.c.toLowerCase().includes(q)
+    );
+    if (filt === 'got') cards = cards.filter(c => got.has(set.id + ':' + c.n));
+    else if (filt === 'missing') cards = cards.filter(c => !got.has(set.id + ':' + c.n));
+    if (!cards.length) return;
+
+    const gotInSet = set.cards.filter(c => got.has(set.id + ':' + c.n)).length;
+    const pct = Math.round((gotInSet / set.cards.length) * 100);
+    const fillWidth = pct + '%';
+
+    const sec = document.createElement('div');
+    sec.className = 'sec ' + set.acc;
+    sec.innerHTML = `
+      <div class="sec-hdr">
+        <span class="sec-title">${set.name}</span>
+        <span class="sec-badge">${gotInSet} / ${set.cards.length}</span>
+        <span class="sec-pct">${pct}%</span>
+      </div>
+      <div class="sec-prog"><div class="sec-prog-fill" style="width:${fillWidth}"></div></div>
+    `;
+
+    const grid = document.createElement('div');
+    grid.className = 'cgrid' + (readOnly ? ' ro-mode' : '');
+
+    cards.forEach(c => {
+      const key = set.id + ':' + c.n;
+      const isGot = got.has(key);
+      const div = document.createElement('div');
+      div.className = 'ci t-' + set.type + (isGot ? ' got' : '') + (readOnly ? ' readonly' : '');
+      div.title = '#' + c.n + ' — ' + c.p + (c.c ? ' · ' + c.c : '');
+      if (!readOnly) div.onclick = () => toggle(key);
+      div.innerHTML = `<div class="ci-bar"></div><div class="ci-body"><div class="ci-num">${c.n}</div><div class="ci-name">${c.p}</div><div class="ci-club">${c.c}</div></div><div class="ci-check">${chkSVG}</div>`;
+      grid.appendChild(div);
+    });
+
+    sec.appendChild(grid);
+    con.appendChild(sec);
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   SHARE
+══════════════════════════════════════════════════════ */
+function openShare() {
+  const encoded = encode(got);
+  const base = window.location.href.split('#')[0];
+  const url = base + '#c=' + encoded;
+  document.getElementById('sh-url').value = url;
+  document.getElementById('sh-got').textContent = got.size;
+  document.getElementById('sh-pct').textContent = Math.round((got.size / TOTAL) * 100) + '%';
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeShare() {
+  document.getElementById('modal-bg').classList.remove('open');
+  const btn = document.getElementById('copy-btn');
+  btn.textContent = 'Copy'; btn.classList.remove('ok');
+}
+
+function copyLink() {
+  const url = document.getElementById('sh-url').value;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied!'; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 2500);
+  }).catch(() => document.getElementById('sh-url').select());
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeShare();
+});
+
+/* ══════════════════════════════════════════════════════
+   INIT — check for shared link in URL hash
+══════════════════════════════════════════════════════ */
+(function init() {
+  const hash = window.location.hash.slice(1);
+  if (hash.startsWith('c=')) {
+    const decoded = decode(hash.slice(2));
+    if (decoded !== null) {
+      got = decoded;
+      readOnly = true;
+      currentName = 'Shared';
+      currentSlug = null;
+      launchTracker();
+      return;
+    }
+  }
+  showHome();
+})();
+</script>
+</body>
+</html>
